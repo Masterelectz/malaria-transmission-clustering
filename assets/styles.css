@@ -1,0 +1,417 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg-cream: #F7F6F2;
+    --bg-warm: #FAF3DA;
+    --bg-amber-glow: #F4E29F;
+    --card-surface: rgba(255, 255, 255, 0.88);
+    --card-surface-solid: #FFFFFF;
+    --dark-surface: #232325;
+    --dark-surface-2: #2D2D30;
+    --accent-amber: #F5CA44;
+    --accent-amber-soft: #FBE9A6;
+    --text-primary: #1E1E20;
+    --text-secondary: #6E6D68;
+    --text-muted: #9D9B93;
+    --border-soft: rgba(30, 30, 32, 0.08);
+    --radius-card: 24px;
+    --radius-pill: 999px;
+}
+
+/* Global canvas matching the warm ivory-to-gold gradient in the design */
+html, body, [class*="css"] {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--text-primary);
+}
+
+.stApp {
+    background:
+        radial-gradient(circle at 88% 18%, rgba(244, 217, 120, 0.55) 0%, rgba(244, 217, 120, 0) 42%),
+        radial-gradient(circle at 92% 80%, rgba(245, 224, 150, 0.45) 0%, rgba(245, 224, 150, 0) 38%),
+        linear-gradient(125deg, #F6F5F1 0%, #F9F7EE 55%, #F7ECC6 100%);
+    background-attachment: fixed;
+}
+
+.block-container {
+    padding-top: 1.6rem;
+    padding-bottom: 2.5rem;
+    max-width: 1380px;
+}
+
+/* Hide default Streamlit header/footer clutter while keeping sidebar toggle */
+#MainMenu { visibility: hidden; }
+footer { visibility: hidden; }
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Sidebar styling */
+section[data-testid="stSidebar"] {
+    background: rgba(252, 251, 247, 0.92);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid var(--border-soft);
+}
+
+section[data-testid="stSidebar"] .block-container {
+    padding-top: 1.4rem;
+}
+
+.brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.48rem 1.05rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(30, 30, 32, 0.14);
+    background: rgba(255, 255, 255, 0.85);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+}
+
+.brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent-amber);
+    box-shadow: 0 0 0 3px rgba(245, 202, 68, 0.28);
+}
+
+/* Top pill bar echoing the horizontal nav strip */
+.top-pill-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.35rem;
+}
+
+.stage-pills-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.3rem;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-pill);
+    flex-wrap: wrap;
+}
+
+.stage-pill {
+    padding: 0.42rem 0.9rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.stage-pill.active {
+    background: var(--dark-surface);
+    color: #FFFFFF;
+}
+
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border-soft);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+/* Hero greeting & oversized KPI row */
+.hero-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.hero-title {
+    font-size: 2.25rem;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.hero-subtitle {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    margin-top: 0.35rem;
+}
+
+.kpi-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 2.2rem;
+    flex-wrap: wrap;
+}
+
+.kpi-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.kpi-number {
+    font-size: 2.55rem;
+    font-weight: 300;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text-primary);
+}
+
+.kpi-label {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    font-weight: 500;
+}
+
+/* Segmented progress bar inspired by Interviews / Hired / Project time / Output */
+.pipeline-progress-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr 2.4fr 0.9fr;
+    gap: 0.65rem;
+    margin-bottom: 1.5rem;
+    align-items: end;
+}
+
+.seg-label {
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+}
+
+.seg-pill {
+    height: 36px;
+    border-radius: var(--radius-pill);
+    display: flex;
+    align-items: center;
+    padding: 0 0.95rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.seg-dark {
+    background: var(--dark-surface);
+    color: #FFFFFF;
+}
+
+.seg-amber {
+    background: var(--accent-amber);
+    color: var(--text-primary);
+}
+
+.seg-hatched {
+    background: repeating-linear-gradient(
+        -55deg,
+        rgba(255, 255, 255, 0.72),
+        rgba(255, 255, 255, 0.72) 6px,
+        rgba(30, 30, 32, 0.05) 6px,
+        rgba(30, 30, 32, 0.05) 10px
+    );
+    border: 1px solid rgba(30, 30, 32, 0.08);
+    color: var(--text-primary);
+}
+
+.seg-outline {
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(30, 30, 32, 0.22);
+    color: var(--text-primary);
+}
+
+/* Bento Cards */
+.bento-card {
+    background: var(--card-surface);
+    backdrop-filter: blur(12px);
+    border-radius: var(--radius-card);
+    padding: 1.35rem 1.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 10px 30px rgba(30, 30, 32, 0.04);
+    margin-bottom: 1rem;
+}
+
+.bento-card-dark {
+    background: var(--dark-surface);
+    color: #FFFFFF;
+    border-radius: var(--radius-card);
+    padding: 1.35rem 1.45rem;
+    box-shadow: 0 16px 36px rgba(20, 20, 22, 0.16);
+    margin-bottom: 1rem;
+}
+
+.bento-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.9rem;
+}
+
+.bento-card-title {
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+}
+
+.bento-arrow-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid var(--border-soft);
+    background: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    color: var(--text-primary);
+}
+
+/* Checklist inside dark card */
+.check-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.58rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.check-row:last-child {
+    border-bottom: none;
+}
+
+.check-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #F5F4F0;
+}
+
+.check-sub {
+    font-size: 0.72rem;
+    color: #9D9B93;
+}
+
+.check-badge-done {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent-amber);
+    color: var(--dark-surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.check-badge-todo {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #9D9B93;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.72rem;
+}
+
+/* Sidebar radio navigation styled as crisp pills */
+div[data-testid="stSidebar"] div[role="radiogroup"] {
+    gap: 0.35rem;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] label {
+    background: transparent;
+    border-radius: var(--radius-pill) !important;
+    padding: 0.55rem 0.95rem !important;
+    border: 1px solid transparent;
+    transition: all 0.18s ease;
+    cursor: pointer;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background: rgba(255, 255, 255, 0.85);
+    border-color: var(--border-soft);
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] label[data-checked="true"],
+div[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+    background: var(--dark-surface) !important;
+    color: #FFFFFF !important;
+}
+
+div[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) p {
+    color: #FFFFFF !important;
+    font-weight: 600 !important;
+}
+
+/* Hide radio circle dot for cleaner pill nav */
+div[data-testid="stSidebar"] div[role="radiogroup"] label > div:first-child {
+    display: none;
+}
+
+/* Style Streamlit metrics & buttons to match theme */
+div[data-testid="stMetric"] {
+    background: var(--card-surface);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 1rem 1.15rem;
+    box-shadow: 0 8px 24px rgba(30, 30, 32, 0.04);
+}
+
+.stButton > button {
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(30, 30, 32, 0.14);
+    background: var(--dark-surface);
+    color: #FFFFFF;
+    font-weight: 500;
+    padding: 0.48rem 1.25rem;
+    transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.stButton > button:hover {
+    background: #353538;
+    color: #FFFFFF;
+    border-color: #353538;
+}
+
+.stDownloadButton > button {
+    border-radius: var(--radius-pill);
+    background: var(--accent-amber);
+    color: var(--dark-surface);
+    border: none;
+    font-weight: 600;
+    padding: 0.5rem 1.3rem;
+}
+
+.stDownloadButton > button:hover {
+    background: #eab928;
+    color: var(--dark-surface);
+}
+
+/* Dataframe rounded container */
+div[data-testid="stDataFrame"] {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border-soft);
+    background: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+    .pipeline-progress-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
